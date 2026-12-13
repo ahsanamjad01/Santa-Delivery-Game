@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform _checkPos;
     [SerializeField] private float _checkRadius = 0.5f;
     [SerializeField] private LayerMask _groundLayerMask;
+    [SerializeField] private Animator _animator;
     private bool _isOnGround = false;
 
     [Header("Input")]
@@ -43,6 +44,11 @@ public class PlayerController : MonoBehaviour
         Vector3 moveDirection = new Vector3(_moveDirection.x, 0, 0) * _speed;
         moveDirection.y = _rb.linearVelocity.y;
         _rb.linearVelocity = moveDirection;
+
+        if (_moveDirection.x != 0)
+            _animator.SetInteger("State", 1);
+        else
+            _animator.SetInteger("State", 0);
     }
 
     void Jump(InputAction.CallbackContext context)
@@ -50,6 +56,7 @@ public class PlayerController : MonoBehaviour
         if (!_isOnGround)
             return;
 
+        _animator.SetTrigger("Jump");
         _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
     }
 
@@ -67,7 +74,11 @@ public class PlayerController : MonoBehaviour
 
     void OnGround()
     {
+        bool lastOnGround = _isOnGround;
         _isOnGround = Physics.CheckSphere(_checkPos.position, _checkRadius, _groundLayerMask);
+
+        if (!lastOnGround == _isOnGround)
+            _animator.SetTrigger("Land");
     }
 
     void OnDestroy()
