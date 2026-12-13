@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionReference _moveInput;
     [SerializeField] private InputActionReference _jumpInput;
+    private Vector2 _moveDirection;
     private Rigidbody _rb;
 
     void Start()
@@ -27,6 +28,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        RotateDirection();
         OnGround();
     }
 
@@ -37,8 +39,8 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        Vector2 moveInput = _moveInput.action.ReadValue<Vector2>();
-        Vector3 moveDirection = new Vector3(moveInput.x, 0, 0) * _speed;
+        _moveDirection = _moveInput.action.ReadValue<Vector2>();
+        Vector3 moveDirection = new Vector3(_moveDirection.x, 0, 0) * _speed;
         moveDirection.y = _rb.linearVelocity.y;
         _rb.linearVelocity = moveDirection;
     }
@@ -49,6 +51,18 @@ public class PlayerController : MonoBehaviour
             return;
 
         _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+    }
+
+    void RotateDirection()
+    {
+        if (_moveDirection.x > 0)
+        {
+            transform.localScale = new Vector3(1, transform.localScale.y, 1);
+        }
+        else if (_moveDirection.x < 0)
+        {
+            transform.localScale = new Vector3(-1, transform.localScale.y, 1);       
+        }
     }
 
     void OnGround()
