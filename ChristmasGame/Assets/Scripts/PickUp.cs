@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PickUp : MonoBehaviour
 {
     [SerializeField] private float _pickUpRadius = 2f;
+    [SerializeField] private float _throwForce = 5f;
     [SerializeField] private Transform _pickUpPos;
     [SerializeField] private InputActionReference _pickUpInput;
     [SerializeField] private InputActionReference _throwInput;
@@ -44,7 +45,9 @@ public class PickUp : MonoBehaviour
             return;
 
         _currentPickUp.parent = null;
-        _currentPickUp.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
+        Rigidbody pickUpRb = _currentPickUp.GetComponent<Rigidbody>();
+        pickUpRb.constraints = RigidbodyConstraints.None;
+        pickUpRb.AddForce((transform.right + transform.up / 2).normalized * _throwForce, ForceMode.Impulse);
         _currentPickUp = null;
     }
 

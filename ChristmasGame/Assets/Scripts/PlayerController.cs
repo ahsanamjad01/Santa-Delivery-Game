@@ -64,11 +64,11 @@ public class PlayerController : MonoBehaviour
     {
         if (_moveDirection.x > 0)
         {
-            transform.localScale = new Vector3(1, transform.localScale.y, 1);
+            transform.localEulerAngles = new Vector3(0, 0, 0);
         }
         else if (_moveDirection.x < 0)
         {
-            transform.localScale = new Vector3(-1, transform.localScale.y, 1);       
+            transform.localEulerAngles = new Vector3(0, 180, 0);
         }
     }
 
