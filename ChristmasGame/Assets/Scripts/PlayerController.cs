@@ -5,6 +5,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] private float _speed = 10f;
+    [SerializeField] private float _pickUpPresentSpeed = 5f;
     [SerializeField] private float _airSmoothness = 5f;
     [SerializeField] private float _jumpForce = 5f;
     [SerializeField] private float _jumpBufferTime = 0.15f;
@@ -15,6 +16,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _checkRadius = 0.5f;
     [SerializeField] private LayerMask _groundLayerMask;
     [SerializeField] private Animator _animator;
+    private float _currentSpeed;
     private bool _isOnGround = false;
 
     [Header("Ground Detection")]
@@ -45,6 +47,7 @@ public class PlayerController : MonoBehaviour
         _jumpInput.action.Enable();
         _jumpInput.action.started += JumpButton;
         _rb = GetComponent<Rigidbody>();
+        _currentSpeed = _speed;
     }
 
     void Update()
@@ -63,7 +66,7 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        Vector3 moveDirection = new Vector3(_moveDirection.x, 0, 0) * _speed;
+        Vector3 moveDirection = new Vector3(_moveDirection.x, 0, 0) * _currentSpeed;
         moveDirection.y = _rb.linearVelocity.y;
 
         if (!_isOnGround)
@@ -170,6 +173,14 @@ public class PlayerController : MonoBehaviour
         Vector3 velocity = _rb.linearVelocity;
         velocity.y = 0;
         _rb.linearVelocity = velocity;
+    }
+
+    public void SetPickUpSpeed(bool pickUpPresent)
+    {
+        if (pickUpPresent)
+            _currentSpeed = _pickUpPresentSpeed;
+        else
+            _currentSpeed = _speed;
     }
 
     void OnDestroy()
