@@ -57,7 +57,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        RotateDirection();
         _moveDirection = _moveInput.action.ReadValue<Vector2>(); // i mved it into update cause input should be rad in update not fixed update i think
     }
 
@@ -67,6 +66,7 @@ public class PlayerController : MonoBehaviour
         Jump();
         StepUp();
         Move();
+        RotateDirection();
     }
 
     void Move()
@@ -124,7 +124,7 @@ public class PlayerController : MonoBehaviour
             _targetRotation = Quaternion.Euler(0, 180, 0);
         }
 
-        transform.localRotation = Quaternion.RotateTowards(transform.localRotation, _targetRotation, 1000f * Time.deltaTime);
+        transform.localRotation = Quaternion.RotateTowards(transform.localRotation, _targetRotation, 1000f * Time.fixedDeltaTime);
     }
 
     void OnGround()

@@ -19,7 +19,7 @@ public class Lever : MonoBehaviour
         float currentAngle = _hingeJoint.angle;
         JointSpring tempSpring = _hingeJoint.spring;
 
-        if (currentAngle > 25f)
+        if (currentAngle > 0f)
         {
             tempSpring.targetPosition = 50f;
             if (!_isActivated)
@@ -28,7 +28,7 @@ public class Lever : MonoBehaviour
                 LeverActivated?.Invoke();
             }
         }
-        else if (currentAngle < -25f)
+        else if (currentAngle < 0f)
         {
             tempSpring.targetPosition = -50f;
             if (_isActivated)
