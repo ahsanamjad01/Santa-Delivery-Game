@@ -1356,8 +1356,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.06, y: 0.58, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.74, y: 0.74, z: 0.74}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1487,7 +1487,7 @@ MonoBehaviour:
   _trajectoryTimeStep: 0.05
   _pickUpInput: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _throwInput: {fileID: 1848970654794437154, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _minThrowForce: 500
+  _minThrowForce: 1000
   _maxThrowForce: 3000
   _maxAimDistance: 5
 --- !u!136 &1500818630
