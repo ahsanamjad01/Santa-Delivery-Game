@@ -54,10 +54,12 @@ public class PickUp : MonoBehaviour
             if (collider.tag == "Present")
             {
                 _currentPickUp = collider.transform;
+                _currentPickUp.GetComponent<Present>().SetPlayer(_playerController);
                 _currentPickUp.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
                 _currentPickUp.parent = transform;
                 _currentPickUp.position = _pickUpPos.position;
-                _playerController.SetPickUpSpeed(true);
+                _currentPickUp.rotation = Quaternion.identity;
+                _currentPickUp.GetComponent<BoxCollider>().enabled = false;
                 break;
             }
         }
@@ -137,9 +139,10 @@ public class PickUp : MonoBehaviour
         _currentPickUp.parent = null;
         Rigidbody pickUpRb = _currentPickUp.GetComponent<Rigidbody>();
         pickUpRb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY;
+        _currentPickUp.rotation = Quaternion.identity;
+        _currentPickUp.GetComponent<BoxCollider>().enabled = true;
         pickUpRb.AddForce(_throwDirection * _currentThrowForce, ForceMode.Impulse);
         _currentPickUp = null;
-        _playerController.SetPickUpSpeed(false);
     }
 
     void CancelAim()

@@ -46,6 +46,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody _rb;
     private Quaternion _targetRotation;
 
+    [Header("Chimney Settings")]
+    [SerializeField] private GameObject[] _chimneys;
+
     void Start()
     {
         _moveInput.asset.Enable();
@@ -161,6 +164,21 @@ public class PlayerController : MonoBehaviour
             _animator.SetTrigger("Land");
     }
 
+    public bool CollectPresent(GameObject Chimney, int presentIndex)
+    {
+        if (presentIndex < 0 || presentIndex >= _chimneys.Length)
+            return false;
+            
+        GameObject chimney = _chimneys[presentIndex];
+        if (chimney == null)
+            return false;
+
+        if (chimney != Chimney)
+            return false;
+
+        return true;
+    }
+
     void StepUp()
     {
         if (_moveDirection.x == 0)
@@ -211,14 +229,6 @@ public class PlayerController : MonoBehaviour
         Vector3 velocity = _rb.linearVelocity;
         velocity.y = 0;
         _rb.linearVelocity = velocity;
-    }
-
-    public void SetPickUpSpeed(bool pickUpPresent)
-    {
-        if (pickUpPresent)
-            _currentSpeed = _pickUpPresentSpeed;
-        else
-            _currentSpeed = _speed;
     }
 
     void OnDestroy()
