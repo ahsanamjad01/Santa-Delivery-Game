@@ -1764,10 +1764,10 @@ MonoBehaviour:
   _stepHeight: 0.3
   _stepMinHeight: 0.01
   _stepForwardDistance: 0.15
-  _stepRayCount: 1
+  _stepRayCount: 8
   _stepLayerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   _moveInput: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _jumpInput: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _chimneys:

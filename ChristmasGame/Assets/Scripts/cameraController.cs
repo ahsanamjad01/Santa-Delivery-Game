@@ -40,7 +40,7 @@ public class cameraController : MonoBehaviour
             currentIndex = FindBestPoint();
 
         Vector3 pointPos = points[currentIndex].point.position;
-        Vector3 desired = new Vector3(pointPos.x, pointPos.y, camZ);
+        Vector3 desired = pointPos;
 
         transform.position = Vector3.SmoothDamp(transform.position, desired, ref moveVelocity, moveSmoothTime);
     }
