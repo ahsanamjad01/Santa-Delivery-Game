@@ -464,10 +464,10 @@
                 {
                     "name": "",
                     "id": "9aaebf5b-5924-47ce-9582-f5ac44bce6e1",
-                    "path": "<Keyboard>/q",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;Gamepad",
                     "action": "Throw",
                     "isComposite": false,
                     "isPartOfComposite": false
