@@ -1834,6 +1834,8 @@ MonoBehaviour:
   _pickUpRadius: 12
   _throwForce: 3000
   _throwTimeMax: 1
+  _linePoints: 25
+  _timeBetweenPoints: 0.01
   _pickUpPos: {fileID: 1723327370}
   _pickUpInput: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _throwInput: {fileID: 1848970654794437154, guid: 052faaac586de48259a63d0c4782560b, type: 3}

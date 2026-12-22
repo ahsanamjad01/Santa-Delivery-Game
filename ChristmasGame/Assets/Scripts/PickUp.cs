@@ -6,6 +6,8 @@ public class PickUp : MonoBehaviour
     [SerializeField] private float _pickUpRadius = 2f;
     [SerializeField] private float _throwForce = 5f;
     [SerializeField] private float _throwTimeMax = 1f;
+    [SerializeField] private int _linePoints = 25;
+    [SerializeField] private float _timeBetweenPoints = 0.1f;
     [SerializeField] private Transform _pickUpPos;
     [SerializeField] private InputActionReference _pickUpInput;
     [SerializeField] private InputActionReference _throwInput;
@@ -34,8 +36,19 @@ public class PickUp : MonoBehaviour
             mouseWorldPos.z = _currentPickUp.position.z;
             _throwDirection = (mouseWorldPos - _currentPickUp.position).normalized;
             _currentThrowTime = Mathf.Clamp(_currentThrowTime + Time.deltaTime, 0f, _throwTimeMax);
-            _lineRenderer.SetPosition(0, _currentPickUp.position);
-            _lineRenderer.SetPosition(1, _currentPickUp.position + _throwDirection * 2f);
+
+            _lineRenderer.positionCount = Mathf.CeilToInt(_linePoints / _timeBetweenPoints) + 1;
+            Vector3 startPosition = _currentPickUp.position;
+            Vector3 startVelocity = _throwForce * _throwDirection / _currentPickUp.GetComponent<Rigidbody>().mass;
+            int i = 0;
+            _lineRenderer.SetPosition(i, startPosition);
+            for (float time = 0; time < _linePoints; time += _timeBetweenPoints)
+            {
+                i++;
+                Vector3 point = startPosition + time * startVelocity;
+                point.y = startPosition.y + startVelocity.y * time + (Physics.gravity.y / 2f * time * time);
+                _lineRenderer.SetPosition(i, point);
+            }
         }
     }
 
@@ -62,7 +75,7 @@ public class PickUp : MonoBehaviour
         if (_currentPickUp == null)
             return;
 
-        _lineRenderer.positionCount = 2;
+        _lineRenderer.enabled = true;
         _startedThrow = true;
     }
 
@@ -79,7 +92,7 @@ public class PickUp : MonoBehaviour
         pickUpRb.AddForce(_throwDirection * throwForce, ForceMode.Impulse);
         _currentPickUp = null;
         _startedThrow = false;
-        _lineRenderer.positionCount = 0;
+        _lineRenderer.enabled = false;
     }
 
     void OnDestroy()
