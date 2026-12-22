@@ -6,7 +6,7 @@ public class FpsCap : MonoBehaviour
     [SerializeField]
     private int targetFrameRate = 60;
 
-    private void Awake()
+    private void Start()
     {
         #if UNITY_EDITOR
         QualitySettings.vSyncCount = 0;
