@@ -2113,6 +2113,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1502005592}
+  - component: {fileID: 1502005593}
   m_Layer: 0
   m_Name: CarLoop
   m_TagString: Untagged
@@ -2137,6 +2138,23 @@ Transform:
   - {fileID: 1911753136}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1502005593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502005591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d267c1ab37cad74e87b863064a8f436, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarLoop
+  _startPoint: {fileID: 1578569349}
+  _endPoint: {fileID: 1911753136}
+  _speed: 15
+  _carPrefab: {fileID: 2514273437655160021, guid: 26f5aaf382f80a9489fbf9a1e3b86bef, type: 3}
+  _spawnInterval: 1
 --- !u!1 &1578569348
 GameObject:
   m_ObjectHideFlags: 0
