@@ -3,7 +3,12 @@ guid: 69e4f42d1a52db848b1f733c03ca3476
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Santa
+    second: {fileID: 2100000, guid: 199765bb3e058e84a88679823a9eb435, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
