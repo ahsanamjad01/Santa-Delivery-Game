@@ -13,6 +13,8 @@ public class cameraController : MonoBehaviour
     [SerializeField] private Transform Santa;
     [SerializeField] private CameraPoint[] points;
     [SerializeField] private float moveSmoothTime = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float playerFollowAmount = 0.2f;
+    [SerializeField] private float playerFollowMaxOffset = 3f;
 
     private int currentIndex;
     private Vector3 moveVelocity;
@@ -40,7 +42,15 @@ public class cameraController : MonoBehaviour
             currentIndex = FindBestPoint();
 
         Vector3 pointPos = points[currentIndex].point.position;
-        Vector3 desired = pointPos;
+        Vector2 playerOffset = Santa.position - pointPos;
+        float offsetLimit = Mathf.Min(playerFollowMaxOffset, points[currentIndex].radius);
+        playerOffset = Vector2.ClampMagnitude(playerOffset, offsetLimit) * playerFollowAmount;
+
+        Vector3 desired = new Vector3(
+            pointPos.x + playerOffset.x,
+            pointPos.y + playerOffset.y,
+            camZ
+        );
 
         transform.position = Vector3.SmoothDamp(transform.position, desired, ref moveVelocity, moveSmoothTime);
     }

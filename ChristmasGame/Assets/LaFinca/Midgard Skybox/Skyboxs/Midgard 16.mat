@@ -29,7 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Exposure: 0.56
+    - _Exposure: 0.45
     - _Rotation: 121
     m_Colors:
     - _Tint: {r: 0.5566037, g: 0.78042907, b: 1, a: 0.5}
