@@ -5474,6 +5474,64 @@ Transform:
   - {fileID: 492854401}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &852909141
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 928100653882599724, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3934997702073692100, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
 --- !u!1 &856553308
 GameObject:
   m_ObjectHideFlags: 0
@@ -9543,7 +9601,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1500818625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9650,7 +9708,7 @@ MonoBehaviour:
   _pickUpPos: {fileID: 1723327370}
   _pickUpInput: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _throwInput: {fileID: 1848970654794437154, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _lineRenderer: {fileID: 0}
+  _lineRenderer: {fileID: 1500818632}
 --- !u!136 &1500818630
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -9705,7 +9763,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1500818624}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -9723,7 +9781,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9750,13 +9808,13 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.012020111
-        value: 0.06043625
+        time: 0.0024375916
+        value: 0.29444504
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -14012,6 +14070,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 656829918}
   - {fileID: 2078398098}
+  - {fileID: 852909141}
   - {fileID: 153513437}
   - {fileID: 1664424994}
   - {fileID: 1883898040}

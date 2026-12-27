@@ -66,6 +66,7 @@ public class PickUp : MonoBehaviour
                 _currentPickUp.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
                 _currentPickUp.parent = transform;
                 _currentPickUp.position = _pickUpPos.position;
+                break;
             }
         }
     }
