@@ -63,6 +63,7 @@ public class PickUp : MonoBehaviour
             if (collider.tag == "Present")
             {
                 _currentPickUp = collider.transform;
+                _currentPickUp.GetComponent<Present>().SetPlayer(_playerController);
                 _currentPickUp.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
                 _currentPickUp.parent = transform;
                 _currentPickUp.position = _pickUpPos.position;
