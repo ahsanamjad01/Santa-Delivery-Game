@@ -17,6 +17,7 @@ public class PickUp : MonoBehaviour
     private PlayerController _playerController;
     private Transform _currentPickUp;
     private Vector3 _throwDirection;
+    private Vector3 _mousePositionStartThrow;
 
     void Start()
     {
@@ -33,8 +34,8 @@ public class PickUp : MonoBehaviour
             Vector3 mousePos = Mouse.current.position.value;
             Ray ray = Camera.main.ScreenPointToRay(mousePos);
             Vector3 mouseWorldPos = ray.GetPoint(8f);
-            mouseWorldPos.z = _currentPickUp.position.z;
-            _throwDirection = (mouseWorldPos - _currentPickUp.position).normalized;
+            mouseWorldPos.z = _mousePositionStartThrow.z;
+            _throwDirection = (mouseWorldPos - _mousePositionStartThrow).normalized;
             _currentThrowTime = Mathf.Clamp(_currentThrowTime + Time.deltaTime, 0f, _throwTimeMax);
 
             _lineRenderer.positionCount = Mathf.CeilToInt(_linePoints / _timeBetweenPoints) + 1;
@@ -79,6 +80,10 @@ public class PickUp : MonoBehaviour
 
         _lineRenderer.enabled = true;
         _startedThrow = true;
+        Vector3 mousePos = Mouse.current.position.value;
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
+        Vector3 mouseWorldPos = ray.GetPoint(8f);
+        _mousePositionStartThrow = mouseWorldPos;
     }
 
     void ThrowObject(InputAction.CallbackContext context)
