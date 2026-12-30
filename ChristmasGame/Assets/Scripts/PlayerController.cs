@@ -231,6 +231,14 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = velocity;
     }
 
+    void OnTriggerEnter(Collider collider)
+    {
+        if (collider.tag == "Ragdoll")
+        {
+            GetComponent<HealthManager>().TakeDamage(100);
+        }
+    }
+
     void OnDestroy()
     {
         _jumpInput.action.started -= JumpButton;

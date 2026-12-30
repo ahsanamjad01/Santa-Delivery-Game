@@ -3082,7 +3082,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: afe69044642ef0242b121322f719dfc0, type: 2}
     - target: {fileID: 6891930559951517769, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_AnimatePhysics
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6891930559951517769, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_ApplyRootMotion

@@ -68,6 +68,7 @@ public class PickUp : MonoBehaviour
                 _currentPickUp.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
                 _currentPickUp.parent = transform;
                 _currentPickUp.position = _pickUpPos.position;
+                _currentPickUp.rotation = Quaternion.identity;
                 break;
             }
         }
@@ -93,7 +94,7 @@ public class PickUp : MonoBehaviour
 
         _currentPickUp.parent = null;
         Rigidbody pickUpRb = _currentPickUp.GetComponent<Rigidbody>();
-        pickUpRb.constraints = RigidbodyConstraints.None;
+        pickUpRb.constraints = RigidbodyConstraints.None | RigidbodyConstraints.FreezePositionZ;
         float throwForce = (_currentThrowTime / _throwTimeMax) * _throwForce;
         _currentThrowTime = 0f;
         pickUpRb.AddForce(_throwDirection * throwForce, ForceMode.Impulse);
