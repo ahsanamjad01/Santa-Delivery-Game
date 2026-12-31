@@ -49,8 +49,11 @@ public class PlayerController : MonoBehaviour
     [Header("Chimney Settings")]
     [SerializeField] private GameObject[] _chimneys;
 
+    private bool _isDead;
+
     void Start()
     {
+        _isDead = false;
         _moveInput.asset.Enable();
         _jumpInput.action.Enable();
         _jumpInput.action.started += JumpButton;
@@ -65,6 +68,9 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (_isDead)
+            return;
+
         OnGround();
         Jump();
         StepUp();
@@ -231,11 +237,12 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = velocity;
     }
 
-    void OnTriggerEnter(Collider collider)
+    void OnCollisionEnter(Collision collision)
     {
-        if (collider.tag == "Ragdoll")
+        if (collision.gameObject.tag == "Ragdoll")
         {
             GetComponent<HealthManager>().TakeDamage(100);
+            _isDead = true;
         }
     }
 

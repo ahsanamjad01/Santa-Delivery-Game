@@ -10,12 +10,16 @@ public class HealthManager : MonoBehaviour
     [SerializeField] private GameObject _character;
     [SerializeField] private Animator _ragdoll;
     private float _health = 100f;
+    [SerializeField] private CapsuleCollider[] _colliders;
     public event Action _onDie;
     public event Action _onDamage;
+    private Rigidbody _rigidbody;
 
     void Start()
     {
-        _health = _maxHealth;    
+        _health = _maxHealth;  
+        _colliders = GetComponents<CapsuleCollider>();
+        _rigidbody = GetComponent<Rigidbody>();
     }
 
     void Update()
@@ -32,8 +36,14 @@ public class HealthManager : MonoBehaviour
             if (_hasRagdoll)
             {
                 _character.SetActive(false);
+                foreach (var collider in _colliders)
+                {
+                    collider.enabled = false;
+                }
                 _ragdoll.gameObject.SetActive(true);
                 _ragdoll.enabled = false;
+                _rigidbody.isKinematic = true;
+                //_rigidbody.constraints = RigidbodyConstraints.None;
             }
 
             _onDie?.Invoke();

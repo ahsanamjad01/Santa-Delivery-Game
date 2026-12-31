@@ -2792,6 +2792,18 @@ PrefabInstance:
       propertyPath: m_IsKinematic
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2616081551032139512, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2616081551032139512, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2616081551032139512, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2816577830182416536, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.99815065
@@ -3048,6 +3060,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 137.99171
       objectReference: {fileID: 0}
+    - target: {fileID: 6052842851127826217, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6052842851127826217, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6052842851127826217, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6107516816388379165, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 18.412594
@@ -3071,6 +3095,18 @@ PrefabInstance:
     - target: {fileID: 6383929547954679870, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -7.540165
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515399383389540631, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515399383389540631, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515399383389540631, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6891930559951517769, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_Enabled
@@ -3151,6 +3187,42 @@ PrefabInstance:
     - target: {fileID: 7318964981684705419, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 91.12707
+      objectReference: {fileID: 0}
+    - target: {fileID: 7431869707587662381, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7431869707587662381, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7431869707587662381, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7991639735816963135, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7991639735816963135, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7991639735816963135, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8704687621590480814, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8704687621590480814, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_Constraints
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8704687621590480814, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8727410953102098683, guid: 7bd1b7ca8864e60459c9205fa2dbb52a, type: 3}
       propertyPath: m_LocalPosition.x
