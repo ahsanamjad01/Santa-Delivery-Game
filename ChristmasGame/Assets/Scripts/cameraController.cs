@@ -42,7 +42,7 @@ public class cameraController : MonoBehaviour
             currentIndex = FindBestPoint();
 
         Vector3 pointPos = points[currentIndex].point.position;
-        Vector2 playerOffset = Santa.position - pointPos;
+        Vector2 playerOffset = Santa.position + new Vector3(0, 2, 0) - pointPos;
         float offsetLimit = Mathf.Min(playerFollowMaxOffset, points[currentIndex].radius);
         playerOffset = Vector2.ClampMagnitude(playerOffset, offsetLimit) * playerFollowAmount;
 
