@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _jumpForce = 5f;
     [SerializeField] private float _jumpBufferTime = 0.15f;
     [SerializeField] private float _coyoteTime = 0.1f;
+    [SerializeField] private ParticleSystem _walkParticles;
+    [SerializeField] private ParticleSystem _jumpLandParticles;
+    private bool _walkParticlesEmitting;
     
     private float _lastGroundedTime = -10f;
     private float _lastJumpTime = -10f;
@@ -69,7 +72,15 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         if (_isDead)
+        {
+            if (_walkParticles != null && _walkParticlesEmitting)
+            {
+                _walkParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+                _walkParticlesEmitting = false;
+            }
+
             return;
+        }
 
         OnGround();
         Jump();
@@ -97,6 +108,17 @@ public class PlayerController : MonoBehaviour
             _animator.SetInteger("State", 1);
         else
             _animator.SetInteger("State", 0);
+
+        bool shouldEmitWalkParticles = _isOnGround && _moveDirection.x != 0 && Mathf.Abs(_rb.linearVelocity.x) > 0.1f;
+        if (_walkParticles != null && shouldEmitWalkParticles != _walkParticlesEmitting)
+        {
+            if (shouldEmitWalkParticles)
+                _walkParticles.Play();
+            else
+                _walkParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+
+            _walkParticlesEmitting = shouldEmitWalkParticles;
+        }
     }
 
     void JumpButton(InputAction.CallbackContext context)
@@ -118,6 +140,8 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = velocity;
 
         _animator.SetTrigger("Jump");
+        if (_jumpLandParticles != null)
+            _jumpLandParticles.Play();
         _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
         _isOnGround = false;
     }
@@ -167,7 +191,11 @@ public class PlayerController : MonoBehaviour
             _lastGroundedTime = Time.time;
 
         if (!lastOnGround && _isOnGround)
+        {
             _animator.SetTrigger("Land");
+            if (_jumpLandParticles != null)
+                _jumpLandParticles.Play();
+        }
     }
 
     public bool CollectPresent(GameObject Chimney, int presentIndex)
