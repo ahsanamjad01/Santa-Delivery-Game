@@ -8,7 +8,7 @@ public class CarLoop : MonoBehaviour
     [SerializeField] private float _speed = 5f;
     [SerializeField] private GameObject _carPrefab;
     [SerializeField] private float _spawnInterval = 3f;
-    private readonly List<GameObject> _activeCars = new List<GameObject>();
+    private readonly List<Rigidbody> _activeCars = new List<Rigidbody>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,14 +21,14 @@ public class CarLoop : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (_endPoint == null)
             return;
 
         for (int i = _activeCars.Count - 1; i >= 0; i--)
         {
-            GameObject car = _activeCars[i];
+            Rigidbody car = _activeCars[i];
 
             if (car == null)
             {
@@ -36,16 +36,17 @@ public class CarLoop : MonoBehaviour
                 continue;
             }
 
-            car.transform.position = Vector3.MoveTowards(
-                car.transform.position,
+            Vector3 nextPosition = Vector3.MoveTowards(
+                car.position,
                 _endPoint.position,
-                _speed * Time.deltaTime
+                _speed * Time.fixedDeltaTime
             );
+            car.MovePosition(nextPosition);
 
-            if (Vector3.Distance(car.transform.position, _endPoint.position) <= 0.001f)
+            if (Vector3.Distance(nextPosition, _endPoint.position) <= 0.001f)
             {
                 _activeCars.RemoveAt(i);
-                Destroy(car);
+                Destroy(car.gameObject);
             }
         }
     }
@@ -55,8 +56,15 @@ public class CarLoop : MonoBehaviour
         if (_startPoint == null || _endPoint == null || _carPrefab == null)
             return;
 
-        GameObject car = Instantiate(_carPrefab, _startPoint.position, _startPoint.rotation);
-        _activeCars.Add(car);
+        GameObject carObject = Instantiate(_carPrefab, _startPoint.position, _startPoint.rotation);
+        Rigidbody carRigidbody = carObject.GetComponent<Rigidbody>();
+        if (carRigidbody == null)
+            carRigidbody = carObject.AddComponent<Rigidbody>();
+
+        carRigidbody.isKinematic = true;
+        carRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+        carRigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+        _activeCars.Add(carRigidbody);
     }
 
     void OnDisable()
